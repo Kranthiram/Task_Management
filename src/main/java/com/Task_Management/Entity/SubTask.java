@@ -20,6 +20,7 @@ public class SubTask {
 	private Long parentIssueId;
 	private String taskTitle;
 	
+	@Enumerated(EnumType.STRING)
 	private IssueStatus issueStatus;
 
 	public Long getId() {

@@ -19,39 +19,54 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/userAuth")
-
 @RequiredArgsConstructor
 public class UserAuthController {
 
-	@Autowired
-	private UserAuthService userService;
-	
-	@PostMapping("/register")
-	public ResponseEntity<AuthResponseDTO> register(@RequestBody RegisterRequestDTO register) {
-		return ResponseEntity.ok(userService.register(register));
-	}
-	
-	@PostMapping("/login")
-	public ResponseEntity<String>login(@RequestBody LoginRequestDTO login){
-		userService.login(login);
-		return ResponseEntity.ok("Login successful");
-	}
-	
-	@PostMapping("/forgot_password")
-	public ResponseEntity<String> forgotPassword(@RequestBody ForgotPasswordDTO forgotPassword){
-		userService.forgotPassword(forgotPassword);
-		return ResponseEntity.ok("Reset Password link sent over on your email");
-	}
-	
-	@PostMapping("/reset_password")
-	public ResponseEntity<String> resetPassword(@RequestBody ResetPasswordDTO resetPassword){
-		userService.resetPassword(resetPassword);
-		return ResponseEntity.ok("Password Reset Successfully");
-	}
-	
-	@PostMapping("/loggedOut")
-	public ResponseEntity<String> loggedOut(HttpServletRequest request){
-		return ResponseEntity.ok(userService.loggedOut(request));
-	}
-	
+    @Autowired
+    private UserAuthService userService;
+
+    @PostMapping("/register")
+    public ResponseEntity<AuthResponseDTO> register(
+            @RequestBody RegisterRequestDTO register) {
+
+        return ResponseEntity.ok(userService.register(register));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponseDTO> login(
+            @RequestBody LoginRequestDTO login) {
+
+        String token = userService.login(login);
+
+        return ResponseEntity.ok(
+                new AuthResponseDTO(token, "Login successful")
+        );
+    }
+
+    @PostMapping("/forgot_password")
+    public ResponseEntity<String> forgotPassword(
+            @RequestBody ForgotPasswordDTO forgotPassword) {
+
+        userService.forgotPassword(forgotPassword);
+
+        return ResponseEntity.ok(
+                "Reset Password link sent over on your email"
+        );
+    }
+
+    @PostMapping("/reset_password")
+    public ResponseEntity<String> resetPassword(
+            @RequestBody ResetPasswordDTO resetPassword) {
+
+        userService.resetPassword(resetPassword);
+
+        return ResponseEntity.ok("Password Reset Successfully");
+    }
+
+    @PostMapping("/loggedOut")
+    public ResponseEntity<String> loggedOut(
+            HttpServletRequest request) {
+
+        return ResponseEntity.ok(userService.loggedOut(request));
+    }
 }

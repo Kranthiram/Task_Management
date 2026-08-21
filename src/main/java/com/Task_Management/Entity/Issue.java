@@ -25,7 +25,7 @@ public class Issue {
 	@GeneratedValue(strategy=GenerationType. IDENTITY)
 	private Long id;
 
-	@Column(unique=true, nullable=false)
+	@Column(unique=true)
 	private String issueKey;
 
 	@Column(nullable=false)
@@ -45,6 +45,9 @@ public class Issue {
 	
 	private String assigneeEmail;
 	private String reporterEmail;
+	
+	@Column(name = "project_id", nullable = false)
+	private Long projectId;
 	
 	private Long sprintId;
 	private Long epicId;
@@ -150,7 +153,12 @@ public class Issue {
 		this.epicId = epicId;
 	}
 	
-	
+	public Long getProjectId() {
+	    return projectId;
+	}
+	public void setProjectId(Long projectId) {
+	    this.projectId = projectId;
+	}
 	
 	
 	

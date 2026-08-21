@@ -12,5 +12,5 @@ import com.Task_Management.Enum.SprintState;
 public interface SprintRepository extends JpaRepository<Sprint,Long>{
 
 	List<Sprint> findByProjectId(Long projectId);
-	List<Sprint> findByStatus(SprintState sprintStatus);
+	List<Sprint> findBySprintState(SprintState sprintState);
 }

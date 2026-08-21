@@ -22,7 +22,7 @@ public class Sprint {
 	
 	private String sprintName;
 	
-	@Column(length = 20000)
+	@Column(length = 2000)
 	private String sprintGoal;
 	
 	private LocalDateTime startDate;
@@ -32,7 +32,7 @@ public class Sprint {
 	
 	private Long projectId;
 	
-	private LocalDateTime createdAT = LocalDateTime.now();
+	private LocalDateTime createdAt = LocalDateTime.now();
 
 	public Long getId() {
 		return id;
@@ -90,12 +90,12 @@ public class Sprint {
 		this.projectId = projectId;
 	}
 
-	public LocalDateTime getCreatedAT() {
-		return createdAT;
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
 	}
 
-	public void setCreatedAT(LocalDateTime createdAT) {
-		this.createdAT = createdAT;
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
 	}
 	
 	

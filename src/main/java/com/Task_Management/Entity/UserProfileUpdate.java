@@ -14,7 +14,7 @@ import lombok.*;
 @Builder
 
 @Entity
-@Table(name="user_profie_update")
+@Table(name="user_profile_update")
 public class UserProfileUpdate {
 
 	@Id

@@ -23,6 +23,7 @@ public class UserProfileUpdateService {
 		UserProfileUpdate userProfile = new UserProfileUpdate();
 		userProfile.setUserName(userProfileUpdate.userName);
 		userProfile.setUserOfficialEmail(userProfileUpdate.userOfficialEmail);
+		userProfile.setPersonalEmail(userProfileUpdate.personalEmail);
 		userProfile.setDepartment(userProfileUpdate.department);
 		userProfile.setDesignation(userProfileUpdate.designation);
 		userProfile.setOrganizationName(userProfileUpdate.organizationName);
