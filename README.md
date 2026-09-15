@@ -80,8 +80,7 @@ The application uses:
 
 ## Project Development
 
-The initial backend modules were developed during the internship training. The mentor explained the project structure and implementation up to the Board Management module.
-
+The initial backend modules were developed during the internship training.
 Additional backend features and improvements, including RBAC, JWT security integration, project membership validation, permission-based access control, issue enhancements, and other modules, were implemented and extended independently as part of improving the project.
 
 ## GitHub Repository
