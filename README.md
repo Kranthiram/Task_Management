@@ -1,4 +1,4 @@
-# Task Management System
+# Tech Companies Management System
 
 A backend application developed using Java and Spring Boot for managing company projects, employees, issues, boards, sprints, and project-related activities.
 
