@@ -88,6 +88,3 @@ Additional backend features and improvements, including RBAC, JWT security integ
 
 [View the Project Repository](https://github.com/Kranthiram/Task_Management)
 
-## Internship
-
-This project was developed as part of my Java Full Stack Internship.
